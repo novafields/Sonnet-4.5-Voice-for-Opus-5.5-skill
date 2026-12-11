@@ -103,14 +103,51 @@ Upload the skill folder through the Skills API, or include `SKILL.md` in your ag
 
 ## Usage
 
-Once it's installed and enabled, Claude loads the skill when a request matches its description. The description is written to apply to every reply, but loading isn't guaranteed on every message. For the most reliable results:
+### How skills get triggered
 
-- Mention it when you start a conversation: *"Use the Sonnet 4.5 voice."*
-- Or invoke it by name: *"Use sonnet-45-voice-opus55."*
+Claude doesn't read every skill's full instructions on every message. It sees only each enabled skill's **name and description**. When a message arrives, it decides whether a skill is relevant, and if so it loads that skill's `SKILL.md` and follows it. Once loaded, the skill stays active for the rest of that conversation.
 
-If you explicitly ask for a format in your message ("give me a bulleted list," "keep it to two sentences"), Claude follows your request over the skill's formatting rules.
+This skill's description tells Claude to use it for every reply. Loading is still Claude's decision each time, though, so on a short factual question it may skip the skill. Use one of the methods below to make it reliable.
 
-**Use it on Opus 5.5.** The "habits to drop" sections target Opus 5.5's specific defaults. On other models the voice guidance still applies, but those corrections may not fit.
+### Option 1: Custom instructions (recommended, every chat)
+
+In Claude, open **Settings** and find the field for instructions Claude should follow in every conversation (the name and location can vary by plan and app version). Paste:
+
+```
+Always load and use the sonnet-45-voice-opus55 skill for every response, including short answers.
+```
+
+### Option 2: Project instructions (only chats in one project)
+
+Open a Project, edit its instructions and paste the same line. Every chat in that project will use the voice; chats outside it won't.
+
+### Option 3: Ask at the start of a chat
+
+Start the conversation with:
+
+```
+Use the sonnet-45-voice-opus55 skill for this whole conversation.
+```
+
+That applies only to the current conversation.
+
+### Option 4: Claude Code
+
+Invoke the skill directly as a slash command:
+
+```
+/sonnet-45-voice-opus55
+```
+
+To use it in every session, add the instruction from Option 1 to your `CLAUDE.md` (in your home `~/.claude/` folder for all projects, or in a project's root for one project).
+
+### Explicit requests win
+
+If you ask for a specific format in a message ("give me a bulleted list," "keep it to two sentences"), Claude follows that request over the skill's formatting rules.
+
+### Use it on Opus 5.5
+
+The "habits to drop" sections target Opus 5.5's specific defaults. On other models the voice guidance still applies, but those corrections may not fit.
 
 ---
 
@@ -218,7 +255,7 @@ Every rule in the skill comes from measurement, not impressions.
 
 - **The Opus 5.5 conversation sample is small.** The creative-writing comparison uses 96 stories per model, but the conversational comparison rests on five Opus 5.5 replies (about 1,150 words measured). The direction of each difference is clear, but the exact Opus 5.5 figures are rough.
 - **The source conversations are interpersonal.** They cover advice, conflict, support and analysis of relationships. The voice carries over well to everyday chat, but technical, coding or purely factual answers weren't part of the source material.
-- **Skills don't load on every message by default.** See [Usage](#usage).
+- **Skills don't load on every message by default.** A standing instruction makes loading reliable; see [Usage](#usage).
 - **It copies a manner, which includes its downsides.** Sonnet 4.5 could be a little preachy and sometimes probed motives the person didn't ask about. The skill reproduces that because it's part of the voice.
 
 ---
