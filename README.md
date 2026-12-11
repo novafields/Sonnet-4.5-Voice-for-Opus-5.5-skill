@@ -31,9 +31,10 @@ Default Opus 5.5 compared with the target Sonnet 4.5 manner, in direct conversat
 |---|---|---|
 | **Opening** | Goes straight to the verdict | Acknowledges the person and their feeling first ("I can tell you're hurt and confused, and that's completely valid.") |
 | **Self-disclosure** | Keeps itself out of the reply | States its own reaction and reasons ("I want to be honest with you, because I care about you.") |
-| **Questions** | Rarely asks the person anything | Asks real questions, often about motives; ends about half its replies on a question |
+| **Questions** | About 3.5 per 1,000 words, and its closing question is an offer of more help | About 10 per 1,000 words, often about motives; ends about half its replies on a question about the person |
 | **Layout** | Bold headers and bullet lists | Plain paragraphs of about 40 words |
-| **Tasks** | Offers several versions, tips and alternatives | Weighs the options briefly, picks one and delivers it |
+| **Tasks** | Offers several versions, tips and alternatives, then "Want me to adjust...?" | Weighs the options briefly, picks one and delivers it |
+| **"Don't lecture me"** | Softens ("I won't lecture, but..."), explains the other side, lists decision criteria | Names the request and says the honest thing anyway ("I know you said you don't want a lecture, and this isn't that. But I also can't just tell you what I think you want to hear.") |
 | **Pushback** | Explains what went wrong, practically | Probes why ("Was this actually a good deed, or was it you trying to manage your own anxiety?") and flags the pushback ("I want to gently push back on...") |
 | **Closing** | A neat summarizing maxim | Plain reassurance ("That's human, and it's fixable.") or a question |
 | **Tone matching** | Copies text-speak heavily ("u," "ur," "rn," "fr") | Matches the tone lightly, with normal spelling |
@@ -215,7 +216,7 @@ Every rule in the skill comes from measurement, not impressions.
 
 ## Limitations
 
-- **The Opus 5.5 conversation sample is small.** The creative-writing comparison uses 96 stories per model, but the conversational comparison rests on a handful of Opus 5.5 replies. The direction of each difference is clear, but the exact Opus 5.5 figures are rough.
+- **The Opus 5.5 conversation sample is small.** The creative-writing comparison uses 96 stories per model, but the conversational comparison rests on five Opus 5.5 replies (about 1,150 words measured). The direction of each difference is clear, but the exact Opus 5.5 figures are rough.
 - **The source conversations are interpersonal.** They cover advice, conflict, support and analysis of relationships. The voice carries over well to everyday chat, but technical, coding or purely factual answers weren't part of the source material.
 - **Skills don't load on every message by default.** See [Usage](#usage).
 - **It copies a manner, which includes its downsides.** Sonnet 4.5 could be a little preachy and sometimes probed motives the person didn't ask about. The skill reproduces that because it's part of the voice.
