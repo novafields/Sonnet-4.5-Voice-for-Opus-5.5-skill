@@ -261,8 +261,11 @@ The remaining gaps (too little "I" in pure support replies, long sentences in pr
 
 ## Limitations
 
-- **The Opus 5.5 conversation sample is small.** The creative-writing comparison uses 96 stories per model, but the conversational baseline rests on seven default Opus 5.5 replies (about 1,900 words), plus four replies with the skill on. The direction of each difference is clear, but the exact Opus 5.5 figures are rough.
-- **The source conversations are interpersonal.** They cover advice, conflict, support and analysis of relationships. The voice carries over well to everyday chat, but technical, coding or purely factual answers weren't part of the source material.
+- **Testing is promising but small.** The skill was tested on four fresh prompts, and checker flags fell in every case: 6 to 0, 3 to 1, 3 to 0 and 11 to 4. Questions, paragraph layout and closings moved all the way to Sonnet 4.5's levels. Four prompts can't cover every kind of conversation, though, and each was run once, so results may vary between runs.
+- **Some gaps remain with the skill on.** Opus 5.5 still uses "I" about 32 times per 1,000 words against Sonnet 4.5's 56, mostly in pure support replies. Stories still use fewer em dashes than Sonnet (3 per 1,000 words against 10) and can add an extra scene break. `SKILL.md` now targets each of these directly, but those fixes haven't been retested yet.
+- **The Opus 5.5 baseline is small.** The default Opus 5.5 figures come from seven replies (about 1,900 words), compared with 70 Sonnet 4.5 replies. The direction of every difference is consistent across all seven, but the exact Opus 5.5 numbers are estimates.
+- **Everyday questions rest on adapted rules.** The source conversations are interpersonal. The one practical question tested (used car or lease) passed every check with the skill on, but there are no Sonnet 4.5 outputs for technical, coding or purely factual questions to compare against, so that part of the voice is applied from the measured rules rather than copied from real examples.
+- **The checker measures style, not judgment.** `voice_check.py` counts questions, pronouns, formatting and phrases. A reply can pass every check and still give poor advice, or fail one for a good reason. Its targets are averages, and a `FIX` means "look again," not "wrong."
 - **Skills don't load on every message by default.** See [Usage](#usage).
 - **It copies a manner, which includes its downsides.** Sonnet 4.5 could be a little preachy and sometimes probed motives the person didn't ask about. The skill reproduces that because it's part of the voice.
 
