@@ -18,6 +18,7 @@ It is written for Opus 5.5 with its default behavior. It contains no personal pr
 - [Formatting rules](#formatting-rules)
 - [Creative writing](#creative-writing)
 - [Methodology](#methodology)
+- [Test results](#test-results)
 - [Limitations](#limitations)
 - [Contributing](#contributing)
 
@@ -70,12 +71,12 @@ Same request: *"My brother's fiancée picked a revealing wedding dress, I warned
 
 ## Installation
 
-The skill is a single file: [`sonnet-45-voice-opus55/SKILL.md`](sonnet-45-voice-opus55/SKILL.md).
+The skill is the [`sonnet-45-voice-opus55`](sonnet-45-voice-opus55) folder: `SKILL.md` plus its `references/` and `scripts/` folders. Keep the whole folder together.
 
 ### Claude apps (claude.ai, desktop, mobile)
 
 1. Download this repository as a ZIP (**Code → Download ZIP**), or download just the `sonnet-45-voice-opus55` folder.
-2. Make a ZIP that contains the `sonnet-45-voice-opus55` folder with `SKILL.md` inside it.
+2. Make a ZIP that contains the whole `sonnet-45-voice-opus55` folder (with `SKILL.md`, `references/` and `scripts/` inside it).
 3. In Claude, open **Settings → Capabilities → Skills** (the exact location can vary by plan and app version) and upload the ZIP.
 4. Make sure the skill is turned on.
 
@@ -116,12 +117,34 @@ If you explicitly ask for a format in your message ("give me a bulleted list," "
 
 ## How the skill is organized
 
-`SKILL.md` has four sections:
+```
+sonnet-45-voice-opus55/
+├── SKILL.md                      core rules, loaded every time
+├── references/                   real Sonnet 4.5 outputs, opened when relevant
+│   ├── conversation-friends-and-relationships.md   29 complete replies
+│   ├── conversation-family-and-work.md             8 complete replies
+│   ├── conversation-mediation.md                   36 complete replies
+│   ├── analysis-and-reflection.md                  4 reflections, 3 long analyses
+│   └── creative-writing-passages.md                4 stories, 32 openings, 32 endings
+└── scripts/
+    └── voice_check.py            measures a draft against Sonnet 4.5's numbers
+```
 
-1. **Part A: how Sonnet 4.5 answers people.** Measured targets for direct replies, the eight-step shape of an advice reply, the phrases it reaches for, how it handles tasks, its behavioral profile, the Opus 5.5 habits to drop, and how its voice shifts for long explanations.
-2. **Formatting: match the reply type.** Layout rules for each kind of reply, summarized below.
-3. **Part B: creative writing.** Prose-level targets for stories, scenes and poems.
-4. **Checklists** for conversational replies, long analysis and creative pieces.
+**`SKILL.md`** has a four-step procedure (pick the reply type, read matching examples, draft, check), measured targets, three complete annotated Sonnet replies, excerpts from five more situations, side-by-side rewrites of Opus 5.5's default answers, a phrase bank, formatting rules per reply type, creative-writing rules, a section on where Opus 5.5 still slips with the skill on, and checklists.
+
+**`references/`** holds every source reply, unedited and grouped by situation, including follow-up turns. Claude opens only the file that matches the request, so they don't cost anything on unrelated messages.
+
+**`scripts/voice_check.py`** checks a draft before it's sent. Claude runs it where code execution is available; you can also run it yourself:
+
+```bash
+python3 scripts/voice_check.py --mode chat draft.txt      # advice, support, hard conversations
+python3 scripts/voice_check.py --mode answer draft.txt    # everyday factual or practical questions
+python3 scripts/voice_check.py --mode draft draft.txt     # a message the user will send
+python3 scripts/voice_check.py --mode analysis draft.md   # long analysis or self-reflection
+python3 scripts/voice_check.py --mode fiction story.md    # creative writing
+```
+
+Each line prints `OK` or `FIX` with the measured value and Sonnet 4.5's target. Run on real outputs, it passes Sonnet 4.5's own replies and stories and flags 5 to 11 issues in each default Opus 5.5 reply.
 
 ### The advice-reply shape
 
@@ -214,9 +237,31 @@ Every rule in the skill comes from measurement, not impressions.
 
 ---
 
+## Test results
+
+Opus 5.5 answered four fresh prompts twice, once with the skill off and once with it on. Checker flags per reply:
+
+| Prompt | Skill off | Skill on |
+|---|---|---|
+| Roommate conflict (advice) | 6 | 0 |
+| Didn't get the job (support) | 3 | 1 |
+| Used car or lease (everyday question) | 3 | 0 |
+| Lighthouse story (fiction) | 11 | 4 |
+
+Pooled across the three non-fiction replies, per 1,000 words:
+
+| Measure | Opus 5.5 off | Opus 5.5 on | Sonnet 4.5 |
+|---|---|---|---|
+| Questions | 3.2 | 12.2 | 10.5 |
+| "I / me / my" | 24 | 32 | 56 |
+| Bold labels | 19 | 0 | 0 |
+| Bullet lines | 17 | 0 | 0 |
+
+The remaining gaps (too little "I" in pure support replies, long sentences in practical answers, too few em dashes and extra scene breaks in fiction) are written into `SKILL.md` as specific corrections.
+
 ## Limitations
 
-- **The Opus 5.5 conversation sample is small.** The creative-writing comparison uses 96 stories per model, but the conversational comparison rests on five Opus 5.5 replies (about 1,150 words measured). The direction of each difference is clear, but the exact Opus 5.5 figures are rough.
+- **The Opus 5.5 conversation sample is small.** The creative-writing comparison uses 96 stories per model, but the conversational baseline rests on seven default Opus 5.5 replies (about 1,900 words), plus four replies with the skill on. The direction of each difference is clear, but the exact Opus 5.5 figures are rough.
 - **The source conversations are interpersonal.** They cover advice, conflict, support and analysis of relationships. The voice carries over well to everyday chat, but technical, coding or purely factual answers weren't part of the source material.
 - **Skills don't load on every message by default.** See [Usage](#usage).
 - **It copies a manner, which includes its downsides.** Sonnet 4.5 could be a little preachy and sometimes probed motives the person didn't ask about. The skill reproduces that because it's part of the voice.
